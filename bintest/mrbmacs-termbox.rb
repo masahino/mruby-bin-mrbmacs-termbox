@@ -74,6 +74,10 @@ assert('report the generated frontend version') do
   assert_equal expected_version, stdout.strip
 end
 
+assert('a failed LSP shutdown hook does not interrupt terminal shutdown') do
+  assert_equal ['next hook'], termbox_capture('failed-shutdown')
+end
+
 assert('every non-interactive command runs against the real Scintilla') do
   lines = termbox_capture('all-commands')
 

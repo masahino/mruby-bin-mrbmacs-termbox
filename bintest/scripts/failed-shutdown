@@ -1,0 +1,7 @@
+add_command_event(:before_save_buffers_kill_terminal) do |_app|
+  raise 'LSP process already exited'
+end
+add_command_event(:before_save_buffers_kill_terminal) do |_app|
+  File.open(ENV['MRBMACS_BINTEST_OUT'], 'w') { |out| out.puts 'next hook' }
+end
+save_buffers_kill_terminal

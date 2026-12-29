@@ -3,6 +3,17 @@ module Mrbmacs
   class ApplicationTermbox < ApplicationTerminal
     def add_buffer_to_frame(buffer) end
 
+    # A dead language server must not prevent the remaining hooks or Termbox.shutdown.
+    def before_save_buffers_kill_terminal(app)
+      @command_handler.fetch(:before_save_buffers_kill_terminal, []).each do |hook|
+        begin
+          hook.call(app)
+        rescue StandardError => e
+          @logger.error e.to_s
+        end
+      end
+    end
+
     def doscan(prefix = '')
       loop do
         ev = if prefix == ''
